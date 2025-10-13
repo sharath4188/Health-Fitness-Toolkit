@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styleidex.css">
+    <title>Health & Fitness Toolkit</title>
+</head>
+<body>
+    <div class="mainpage">
+        <div class="particles" id="particles"></div>
+        
+        <div class="header">
+            <h1>Your Personal Health & Fitness Toolkit</h1>
+        </div>
+        
+        <div class="items">
+            <a href="body.html">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="icon">🏋️</div>
+                        <h2>Body Fat<br>Calculator</h2>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="calorie.html">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="icon">🏃</div>
+                        <h2>Calorie Requirement<br>Estimator</h2>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="water.html">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="icon">💧</div>
+                        <h2>Water Intake<br>Calculator</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="endtext">
+            <h2>Simple, science-based calculators to track your body fat, daily calorie needs, and ideal water intake — helping you stay fit, healthy, and energized.</h2>
+        </div>
+        
+        <div class="disclaimer">
+            <h4>⚠️ Disclaimer: The results provided by this calculator are estimates only and based on commonly used formulas. They may not be 100% accurate for every individual. For personalized health, nutrition, or fitness advice, please consult a qualified medical professional.</h4>
+        </div>
+    </div>
+
+    <!-- <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 20;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 4 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Add interactive tilt effect to cards
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `translateY(-20px) scale(1.05) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Add ripple effect on click
+        cards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                const rect = card.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left - 10) + 'px';
+                ripple.style.top = (e.clientY - rect.top - 10) + 'px';
+                
+                card.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0;
+                    margin-left: -100px;
+                    margin-top: -100px;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script> -->
+</body>
+</html>

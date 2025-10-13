@@ -1,0 +1,416 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .mainpage {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .mainpage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(20, 20, 40, 0.7));
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0px 0px 40px 40px;
+            font-size: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(20px);
+            animation: slideDown 0.8s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: rgb(255, 255, 255);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+            gap: 50px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 5;
+            animation: zoomIn 1s ease-out 0.3s backwards;
+            padding: 20px;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            width: 260px;
+            height: 280px;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent 30%
+            );
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            backdrop-filter: blur(15px);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon {
+            font-size: 64px;
+            animation: bounce 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.05) rotateX(5deg);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .card:hover .icon {
+            animation: wobble 0.5s ease-in-out;
+            transform: scale(1.2);
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: scale(1.2) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-5deg); }
+            75% { transform: scale(1.2) rotate(5deg); }
+        }
+
+        .card:active {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card h2 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover h2 {
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            transform: scale(1.05);
+        }
+
+        .endtext {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 80px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            padding: 0 30px;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .endtext h2 {
+            color: #fff;
+            font-size: 22px;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.7);
+            font-weight: 400;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            line-height: 1.7;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .disclaimer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 60px 20px 40px;
+            position: relative;
+            z-index: 5;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .disclaimer h4 {
+            color: #fff;
+            font-weight: 400;
+            font-size: 16px;
+            text-align: center;
+            background: rgba(255, 193, 7, 0.2);
+            padding: 25px 35px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 193, 7, 0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            line-height: 1.7;
+            max-width: 800px;
+        }
+
+        /* Tablet responsive */
+        @media screen and (max-width: 1024px) {
+            .header {
+                height: 100px;
+                font-size: 20px;
+                padding: 15px;
+            }
+
+            .items {
+                gap: 30px;
+                margin-top: 80px;
+            }
+
+            .card {
+                width: 230px;
+                height: 250px;
+                padding: 25px;
+            }
+
+            .icon {
+                font-size: 56px;
+            }
+
+            .endtext h2 {
+                font-size: 19px;
+                padding: 25px 30px;
+            }
+
+            .disclaimer h4 {
+                font-size: 15px;
+                padding: 20px 25px;
+            }
+        }
+
+        /* Mobile responsive */
+        @media screen and (max-width: 768px) {
+            .mainpage {
+                min-height: 100vh;
+            }
+
+            .header {
+                height: 90px;
+                font-size: 17px;
+                padding: 15px;
+                border-radius: 0px 0px 25px 25px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            .items {
+                flex-direction: column;
+                gap: 25px;
+                margin-top: 60px;
+            }
+
+            .card {
+                width: 90%;
+                max-width: 320px;
+                height: auto;
+                min-height: 220px;
+                padding: 30px;
+            }
+
+            .icon {
+                font-size: 52px;
+            }
+
+            .card h2 {
+                font-size: 18px;
+            }
+
+            .endtext {
+                margin-top: 60px;
+            }
+
+            .endtext h2 {
+                font-size: 16px;
+                padding: 20px 25px;
+                line-height: 1.6;
+            }
+
+            .disclaimer {
+                margin: 40px 15px 30px;
+            }
+
+            .disclaimer h4 {
+                font-size: 14px;
+                padding: 18px 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .header {
+                height: 80px;
+                font-size: 15px;
+            }
+
+            h1 {
+                font-size: 16px;
+            }
+
+            .endtext h2 {
+                font-size: 14px;
+                padding: 18px 20px;
+            }
+
+            .disclaimer h4 {
+                font-size: 13px;
+                padding: 15px 18px;
+            }
+        }

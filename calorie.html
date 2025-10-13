@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stylecalorie.css">
+    <title>Calorie Requirement Calculator</title>
+    </head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-content">
+                <h1 class="heading">🏃 Calorie Requirement Estimator</h1>
+                <p class="description">
+                    This calorie requirement estimator helps you calculate the number of calories your body needs each day to
+                    maintain your current weight based on your activity level.
+                </p>
+
+                <div class="result-box" id="result2">
+                    🤖 Ready to Calculate
+                </div>
+
+                <div class="gender-section">
+                    <label>
+                        <input type="radio" name="gender2" value="male2" id="male">
+                        <span>👨 Male</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="gender2" value="female2" id="female">
+                        <span>👩 Female</span>
+                    </label>
+                </div>
+
+                <div class="activity-section">
+                    <select class="activity-select" id="activity">
+                        <option value="">🏃 Select Activity Level</option>
+                        <option value="sedentary">🛋️ Sedentary (little or no exercise)</option>
+                        <option value="moderate">🏃 Moderate (exercise 3-5 days/week)</option>
+                        <option value="very-active">🏋️ Very Active (intense exercise daily)</option>
+                    </select>
+                </div>
+
+                <div class="inputs">
+                    <input class="input" type="number" placeholder="Enter your age" id="age2" min="1" max="120">
+                    <input class="input" type="number" placeholder="Enter your weight (kg)" id="weight2" min="1" step="0.1">
+                    <input class="input" type="number" placeholder="Enter your height (cm)" id="height2" min="50" max="300">
+                </div>
+
+                <button class="btn-calculate" onclick="calculate2()">
+                    <span>Calculate Calories</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <a class="back-button" href="index.html">← Back to Home</a>
+      <script src="script.js"> </script>
+
+</body>
+</html>

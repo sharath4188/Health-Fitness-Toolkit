@@ -1,0 +1,51 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="body.css">
+    <title>Body Fat Calculator</title>
+        </head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-content">
+                <h1 class="heading">💪 Body Fat Calculator</h1>
+                <p class="description">
+                    This body fat calculator is a tool designed to help you estimate what percentage of your total body weight
+                    is body fat. If you have ever wondered what is your body fat percentage, this is a perfect place to find out.
+                </p>
+
+                <div class="result-box" id="result1">
+                    🤖 Ready to Calculate
+                </div>
+
+                <div class="gender-section">
+                    <label>
+                        <input type="radio" name="gender" value="male" id="male">
+                        <span>👨 Male</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="female" id="female">
+                        <span>👩 Female</span>
+                    </label>
+                </div>
+
+                <div class="inputs">
+                    <input class="input" type="number" placeholder="Enter your age" id="age1" min="1" max="120">
+                    <input class="input" type="number" placeholder="Enter your weight (kg)" id="weight1" min="1" step="0.1">
+                    <input class="input" type="number" placeholder="Enter your height (meters)" id="height1" min="0.5" max="3" step="0.01">
+                </div>
+
+                <button class="btn-calculate" onclick="calculate()">
+                    <span>Calculate Body Fat</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <a class="back-button" href="index.html">← Back to Home</a>
+    
+      <script src="script.js"> </script>
+
+</body>
+</html>

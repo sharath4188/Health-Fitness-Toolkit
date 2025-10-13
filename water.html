@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stylewater.css">
+    <title>Water Intake Calculator</title>
+ </style>
+</head>
+<body>
+    <div class="water-drops" id="waterDrops"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-content">
+                <h1 class="heading">💧 Water Intake Calculator</h1>
+                <p class="description">
+                    This ideal water intake calculator estimates how much water you should drink daily to stay hydrated. 
+                    It considers your body weight, activity level, gender, and lifestyle factors.
+                </p>
+
+                <div class="result-box" id="result3">
+                    <div class="water-wave"></div>
+                    <div class="result-content">
+                        🤖 Ready to Calculate
+                    </div>
+                </div>
+
+                <div class="gender-section">
+                    <label>
+                        <input type="radio" name="gender3" value="male3" id="male">
+                        <span>👨 Male</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="gender3" value="female3" id="female">
+                        <span>👩 Female</span>
+                    </label>
+                </div>
+
+                <div class="activity-section">
+                    <select class="activity-select" id="activity2">
+                        <option value="">💦 Select Activity Level</option>
+                        <option value="sedentary">🛋️ Sedentary (minimal physical activity)</option>
+                        <option value="moderate">🏃 Moderate (exercise 3-5 days/week)</option>
+                        <option value="very-active">🏋️ Very Active (physical job + training)</option>
+                    </select>
+                </div>
+
+                <div class="inputs">
+                    <input class="input" type="number" placeholder="Enter your weight (kg)" id="weight3" min="1" step="0.1">
+                </div>
+
+                <button class="btn-calculate" onclick="calculate3()">
+                    <span>Calculate Water Intake</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <a class="back-button" href="index.html">← Back to Home</a>
+    <script src="script.js"> </script>
+</body>
+</html>
